@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk YouTube Channel ID Retriever</title>
+    <meta name="description" content="Convert YouTube channel handles and URLs to Channel IDs in bulk. Paste multiple @handles or URLs, get all Channel IDs at once.">
+    <meta name="theme-color" content="#0f0f0f">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Bulk YouTube Channel ID Retriever">
+    <meta property="og:description" content="Convert YouTube channel handles and URLs to Channel IDs in bulk.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon (YouTube-red play button as inline SVG data URI) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ff0000'/><polygon points='13,8 13,24 25,16' fill='white'/></svg>">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="8" fill="#FF0000"/>
+                <polygon points="16,10 16,30 30,20" fill="white"/>
+            </svg>
+            <h1>Bulk YouTube Channel ID Retriever</h1>
+        </div>
+        <p class="subtitle">Convert YouTube channel handles to Channel IDs in bulk</p>
+
+        <!-- API Key -->
+        <div class="card">
+            <label for="apiKey">YouTube Data API v3 Key</label>
+            <div class="api-key-row">
+                <input type="password" id="apiKey" placeholder="Paste your API key here...">
+                <button onclick="toggleApiKey()" id="toggleBtn">Show</button>
+                <button onclick="saveApiKey()">Save</button>
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div class="card">
+            <label for="handles">Channel Handles / URLs</label>
+            <p class="input-hint">One per line. Supports @handles, channel URLs, or channel IDs (UC...)</p>
+            <textarea id="handles" placeholder="@MrBeast&#10;@mkbhd&#10;https://www.youtube.com/@veritasium&#10;@LinusTechTips"></textarea>
+            <div class="button-row">
+                <button class="btn-primary" id="convertBtn" onclick="convert()">Convert All</button>
+                <button class="btn-secondary" onclick="clearAll()">Clear</button>
+            </div>
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText"></div>
+        </div>
+
+        <!-- Results -->
+        <div class="card results-section" id="resultsSection">
+            <div class="results-header">
+                <h2>Results</h2>
+                <div class="results-actions">
+                    <button class="btn-secondary" onclick="copyIds()">Copy IDs</button>
+                    <button class="btn-secondary" onclick="copyTable()">Copy Table</button>
+                    <button class="btn-secondary" onclick="exportCsv()">Export CSV</button>
+                </div>
+            </div>
+            <div class="summary" id="summary"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Input</th>
+                            <th>Channel Name</th>
+                            <th>Channel ID</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            Built for internal use &middot; Powered by YouTube Data API v3
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
